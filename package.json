@@ -1,0 +1,30 @@
+{
+  "name": "resume-builder-ats",
+  "version": "1.0.0",
+  "description": "A modern resume builder with ATS (Applicant Tracking System) compatibility checker",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "live-server --port=3000 --open=index.html",
+    "dev": "live-server --port=3000 --open=index.html --watch=src",
+    "build": "npm run clean && mkdir -p dist && cp -r src/* dist/ && cp index.html dist/",
+    "clean": "rm -rf dist",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "resume",
+    "builder",
+    "ats",
+    "job",
+    "application",
+    "cv"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.1",
+    "html2canvas": "^1.4.1"
+  }
+}

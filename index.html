@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder with ATS Checker</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container">
+                <h1><i class="fas fa-file-alt"></i> Resume Builder</h1>
+                <p>Create professional resumes with ATS compatibility checking</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="container">
+                <!-- Tab Navigation -->
+                <nav class="tab-nav">
+                    <button class="tab-btn active" data-tab="builder">
+                        <i class="fas fa-edit"></i>
+                        Build Resume
+                    </button>
+                    <button class="tab-btn" data-tab="ats-checker">
+                        <i class="fas fa-search"></i>
+                        ATS Checker
+                    </button>
+                    <button class="tab-btn" data-tab="preview">
+                        <i class="fas fa-eye"></i>
+                        Preview
+                    </button>
+                </nav>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Resume Builder Tab -->
+                    <div id="builder" class="tab-panel active">
+                        <div class="builder-layout">
+                            <!-- Form Section -->
+                            <div class="form-section">
+                                <div class="form-container">
+                                    <!-- Personal Information -->
+                                    <div class="form-group">
+                                        <h2><i class="fas fa-user"></i> Personal Information</h2>
+                                        <div class="form-row">
+                                            <input type="text" id="fullName" placeholder="Full Name" class="form-input">
+                                            <input type="email" id="email" placeholder="Email Address" class="form-input">
+                                        </div>
+                                        <div class="form-row">
+                                            <input type="tel" id="phone" placeholder="Phone Number" class="form-input">
+                                            <input type="text" id="location" placeholder="City, State" class="form-input">
+                                        </div>
+                                        <input type="url" id="linkedin" placeholder="LinkedIn Profile (optional)" class="form-input">
+                                    </div>
+
+                                    <!-- Professional Summary -->
+                                    <div class="form-group">
+                                        <h2><i class="fas fa-quote-left"></i> Professional Summary</h2>
+                                        <textarea id="summary" placeholder="Write a brief professional summary (2-3 sentences)" class="form-textarea"></textarea>
+                                    </div>
+
+                                    <!-- Work Experience -->
+                                    <div class="form-group">
+                                        <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                                        <div id="experience-container">
+                                            <!-- Experience items will be dynamically added here -->
+                                        </div>
+                                        <button type="button" id="add-experience" class="add-btn">
+                                            <i class="fas fa-plus"></i> Add Experience
+                                        </button>
+                                    </div>
+
+                                    <!-- Education -->
+                                    <div class="form-group">
+                                        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                                        <div id="education-container">
+                                            <!-- Education items will be dynamically added here -->
+                                        </div>
+                                        <button type="button" id="add-education" class="add-btn">
+                                            <i class="fas fa-plus"></i> Add Education
+                                        </button>
+                                    </div>
+
+                                    <!-- Skills -->
+                                    <div class="form-group">
+                                        <h2><i class="fas fa-cogs"></i> Skills</h2>
+                                        <input type="text" id="skills-input" placeholder="Add skills (press Enter to add)" class="form-input">
+                                        <div id="skills-container" class="skills-list">
+                                            <!-- Skills will be dynamically added here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live Preview Section -->
+                            <div class="preview-section">
+                                <div class="preview-container">
+                                    <h3>Live Preview</h3>
+                                    <div id="resume-preview" class="resume-preview">
+                                        <!-- Live preview will be rendered here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ATS Checker Tab -->
+                    <div id="ats-checker" class="tab-panel">
+                        <div class="ats-container">
+                            <div class="ats-header">
+                                <h2><i class="fas fa-robot"></i> ATS Compatibility Checker</h2>
+                                <p>Analyze your resume for Applicant Tracking System compatibility</p>
+                            </div>
+                            
+                            <div class="ats-content">
+                                <div class="ats-score-section">
+                                    <div class="score-card">
+                                        <div class="score-circle">
+                                            <span id="ats-score">--</span>
+                                            <small>/ 100</small>
+                                        </div>
+                                        <p>ATS Compatibility Score</p>
+                                    </div>
+                                </div>
+
+                                <div class="ats-analysis">
+                                    <div class="analysis-section">
+                                        <h3><i class="fas fa-check-circle"></i> Analysis Results</h3>
+                                        <div id="ats-results">
+                                            <p class="no-results">Fill out your resume to see ATS analysis</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="suggestions-section">
+                                        <h3><i class="fas fa-lightbulb"></i> Improvement Suggestions</h3>
+                                        <div id="ats-suggestions">
+                                            <p class="no-results">Complete your resume to get personalized suggestions</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button id="analyze-resume" class="analyze-btn">
+                                    <i class="fas fa-analytics"></i>
+                                    Analyze Resume
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Tab -->
+                    <div id="preview" class="tab-panel">
+                        <div class="preview-container">
+                            <div class="preview-header">
+                                <h2><i class="fas fa-eye"></i> Resume Preview</h2>
+                                <div class="preview-actions">
+                                    <button id="download-pdf" class="action-btn">
+                                        <i class="fas fa-download"></i>
+                                        Download PDF
+                                    </button>
+                                    <button id="print-resume" class="action-btn">
+                                        <i class="fas fa-print"></i>
+                                        Print
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="full-preview" class="full-resume-preview">
+                                <!-- Full resume preview will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="container">
+                <p>&copy; 2024 Resume Builder with ATS Checker. Built with modern web technologies.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="src/index.js"></script>
+</body>
+</html>
